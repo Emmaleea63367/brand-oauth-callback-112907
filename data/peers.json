@@ -1,0 +1,177 @@
+{
+  "sources": {
+    "registry": [
+      {
+        "id": "brand-owl",
+        "kind": "brand",
+        "operator": "hillwalk",
+        "client": "owl",
+        "knownRepresentatives": [
+          "ops-a"
+        ]
+      },
+      {
+        "id": "delegate-a",
+        "kind": "representation",
+        "brand": "brand-owl",
+        "operator": "hillwalk",
+        "fromTime": 1,
+        "toTime": 50,
+        "scope": [
+          "read",
+          "answer"
+        ]
+      },
+      {
+        "id": "delegate-b",
+        "kind": "representation",
+        "brand": "brand-owl",
+        "operator": "islandwalk",
+        "fromTime": 50,
+        "toTime": 100,
+        "scope": [
+          "read",
+          "answer"
+        ]
+      },
+      {
+        "id": "client-own",
+        "kind": "client",
+        "brand": "brand-owl",
+        "operator": "brand-owl",
+        "callback": "https://brand-owl.invalid/callback"
+      },
+      {
+        "id": "case-17",
+        "kind": "handoff",
+        "brand": "brand-owl",
+        "client": "owl",
+        "operator": "hillwalk",
+        "tailScopes": [
+          "answer"
+        ],
+        "booking": "B-91",
+        "until": 65
+      },
+      {
+        "id": "go-11",
+        "kind": "authorization-attempt",
+        "client": "owl",
+        "operator": "hillwalk",
+        "callback": "https://agency.invalid/owl-old",
+        "tourist": "guest-7",
+        "action": "read",
+        "startedAt": 43
+      }
+    ],
+    "callback-hub": [
+      {
+        "id": "p-old",
+        "kind": "site-proof",
+        "operator": "hillwalk",
+        "brand": "brand-owl",
+        "uri": "https://agency.invalid/owl-old",
+        "revision": 1
+      },
+      {
+        "id": "p-new",
+        "kind": "site-proof",
+        "operator": "hillwalk",
+        "brand": "brand-owl",
+        "uri": "https://agency.invalid/owl-new",
+        "revision": 2
+      },
+      {
+        "id": "p-other",
+        "kind": "site-proof",
+        "operator": "islandwalk",
+        "brand": "brand-owl",
+        "uri": "https://agency.invalid/owl-return",
+        "revision": 3
+      },
+      {
+        "id": "p-neighbor",
+        "kind": "site-proof",
+        "operator": "hillwalk",
+        "brand": "brand-heron",
+        "uri": "https://agency.invalid/heron",
+        "revision": 1
+      }
+    ],
+    "bookings": [
+      {
+        "id": "B-91",
+        "kind": "booking",
+        "owner": "guest-7",
+        "answer": "行程确认",
+        "oldOperator": "hillwalk"
+      },
+      {
+        "id": "B-92",
+        "kind": "booking",
+        "owner": "guest-8",
+        "answer": "讲解预约",
+        "oldOperator": "hillwalk"
+      },
+      {
+        "id": "C-18",
+        "kind": "consent",
+        "owner": "guest-7",
+        "bookings": [
+          "B-91"
+        ],
+        "client": "owl",
+        "operator": "hillwalk",
+        "scopes": [
+          "read",
+          "answer"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "callback-hub": {
+      "site-proof": {
+        "p-old": [
+          {
+            "status": 200,
+            "body": {
+              "id": "p-old",
+              "valid": true
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "id": "p-old",
+              "valid": false,
+              "withdrawnAt": 48
+            }
+          }
+        ],
+        "p-other": [
+          {
+            "status": 200,
+            "body": {
+              "id": "p-other",
+              "valid": true
+            }
+          }
+        ]
+      }
+    },
+    "bookings": {
+      "reply-status": {
+        "B-91": [
+          {
+            "status": 200,
+            "body": {
+              "id": "B-91",
+              "status": "awaiting-response"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
