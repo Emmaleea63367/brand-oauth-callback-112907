@@ -1,173 +1,293 @@
 {
   "sources": {
-    "registry": [
+    "brand-office": [
       {
-        "id": "brand-owl",
-        "kind": "brand",
-        "operator": "hillwalk",
-        "client": "owl",
-        "knownRepresentatives": [
-          "ops-a"
-        ]
+        "id": "c-lake",
+        "kind": "brand-role",
+        "actor": "guider-lake",
+        "brand": "lake",
+        "operation": "grant",
+        "fromTick": 1,
+        "untilTick": 50
       },
       {
-        "id": "delegate-a",
-        "kind": "representation",
-        "brand": "brand-owl",
-        "operator": "hillwalk",
-        "fromTime": 1,
-        "toTime": 50,
-        "scope": [
-          "read",
-          "answer"
-        ]
+        "id": "c-city",
+        "kind": "brand-role",
+        "actor": "guider-city",
+        "brand": "city",
+        "operation": "grant",
+        "fromTick": 1,
+        "untilTick": 50
       },
       {
-        "id": "delegate-b",
-        "kind": "representation",
-        "brand": "brand-owl",
-        "operator": "islandwalk",
-        "fromTime": 50,
-        "toTime": 100,
-        "scope": [
-          "read",
-          "answer"
-        ]
-      },
-      {
-        "id": "client-own",
-        "kind": "client",
-        "brand": "brand-owl",
-        "operator": "brand-owl",
-        "callback": "https://brand-owl.invalid/callback"
-      },
-      {
-        "id": "case-17",
-        "kind": "handoff",
-        "brand": "brand-owl",
-        "client": "owl",
-        "operator": "hillwalk",
-        "tailScopes": [
-          "answer"
-        ],
-        "booking": "B-91",
-        "until": 65
-      },
-      {
-        "id": "go-11",
-        "kind": "authorization-attempt",
-        "client": "owl",
-        "operator": "hillwalk",
-        "callback": "https://agency.invalid/owl-old",
-        "tourist": "guest-7",
-        "action": "read",
-        "startedAt": 43
-      }
-    ],
-    "callback-hub": [
-      {
-        "id": "p-old",
-        "kind": "site-proof",
-        "operator": "hillwalk",
-        "brand": "brand-owl",
-        "uri": "https://agency.invalid/owl-old",
-        "revision": 1
-      },
-      {
-        "id": "p-new",
-        "kind": "site-proof",
-        "operator": "hillwalk",
-        "brand": "brand-owl",
-        "uri": "https://agency.invalid/owl-new",
-        "revision": 2
-      },
-      {
-        "id": "p-other",
-        "kind": "site-proof",
-        "operator": "islandwalk",
-        "brand": "brand-owl",
-        "uri": "https://agency.invalid/owl-return",
-        "revision": 3
-      },
-      {
-        "id": "p-neighbor",
-        "kind": "site-proof",
-        "operator": "hillwalk",
-        "brand": "brand-heron",
-        "uri": "https://agency.invalid/heron",
-        "revision": 1
-      }
-    ],
-    "bookings": [
-      {
-        "id": "B-91",
-        "kind": "booking",
-        "owner": "guest-7",
-        "answer": "行程确认",
-        "oldOperator": "hillwalk"
-      },
-      {
-        "id": "B-92",
-        "kind": "booking",
-        "owner": "guest-8",
-        "answer": "讲解预约",
-        "oldOperator": "hillwalk"
-      },
-      {
-        "id": "C-18",
+        "id": "lake-partner",
         "kind": "consent",
-        "owner": "guest-7",
-        "bookings": [
-          "B-91"
+        "brand": "lake",
+        "installation": "arrival-tab",
+        "actor": "guider-lake",
+        "operations": [
+          "read-booking",
+          "send-reminder"
         ],
-        "client": "owl",
-        "operator": "hillwalk",
-        "scopes": [
-          "read",
-          "answer"
-        ]
+        "at": 3
+      },
+      {
+        "id": "lake-direct",
+        "kind": "consent",
+        "brand": "lake",
+        "installation": "direct-tab",
+        "actor": "guider-lake",
+        "operations": [
+          "read-booking"
+        ],
+        "at": 2
+      },
+      {
+        "id": "city-partner",
+        "kind": "consent",
+        "brand": "city",
+        "installation": "city-tab",
+        "actor": "guider-city",
+        "operations": [
+          "send-reminder"
+        ],
+        "at": 3
+      },
+      {
+        "id": "lake-limit",
+        "kind": "brand-operations",
+        "brand": "lake",
+        "installation": "arrival-tab",
+        "operations": [
+          "read-booking"
+        ],
+        "at": 28
+      }
+    ],
+    "installation-proof": [
+      {
+        "id": "arrival-tab",
+        "kind": "installation",
+        "operator": "road-host",
+        "brand": "lake",
+        "key": "tablet-key-a"
+      },
+      {
+        "id": "city-tab",
+        "kind": "installation",
+        "operator": "road-host",
+        "brand": "city",
+        "key": "tablet-key-b"
+      },
+      {
+        "id": "direct-tab",
+        "kind": "installation",
+        "operator": "lake",
+        "brand": "lake",
+        "key": "direct-key"
+      },
+      {
+        "id": "tablet-key-a",
+        "kind": "signing-key",
+        "publicKey": {
+          "crv": "Ed25519",
+          "x": "_-hbJIO6Qfpl1w3lIPQ_KyQUmukFnLZpNOzIT1IdEzs",
+          "kty": "OKP"
+        }
+      },
+      {
+        "id": "tablet-key-b",
+        "kind": "signing-key",
+        "publicKey": {
+          "crv": "Ed25519",
+          "x": "gqatKyJdfEf3cRTzkNXybMiZgDZ1pmHC6p9OXC7RUoM",
+          "kty": "OKP"
+        }
+      },
+      {
+        "id": "direct-key",
+        "kind": "signing-key",
+        "publicKey": {
+          "crv": "Ed25519",
+          "x": "0oYmwxTpCMX4pGh6wUqYkNztvEqX0_pHXFVig7MbNkY",
+          "kty": "OKP"
+        }
+      },
+      {
+        "id": "authn-day",
+        "kind": "installation-proof",
+        "issuer": "tablet-key-a",
+        "payload": "eyJpZCI6ImF1dGhuLWRheSIsImtpbmQiOiJpbnN0YWxsYXRpb24tcHJvb2YiLCJpbnN0YWxsYXRpb24iOiJhcnJpdmFsLXRhYiIsImFjY291bnQiOiJndWlkZXItbGFrZSIsImNvbnNlbnQiOiJsYWtlLXBhcnRuZXIiLCJyZXF1ZXN0IjoicnctNTEiLCJnZW5lcmF0aW9uIjoiZzEiLCJvYnNlcnZlZEF0IjoyNH0",
+        "signature": "oNd6Y-WFucg3O95taYUzLUZEVG3emVko0wTChMqF3J5wqv8-yeUo9bN7oGGDJ0PVa9PDRmiwQdSXOLDIkzIkCw"
+      },
+      {
+        "id": "authn-night",
+        "kind": "installation-proof",
+        "issuer": "tablet-key-a",
+        "payload": "eyJpZCI6ImF1dGhuLW5pZ2h0Iiwia2luZCI6Imluc3RhbGxhdGlvbi1wcm9vZiIsImluc3RhbGxhdGlvbiI6ImFycml2YWwtdGFiIiwiYWNjb3VudCI6Imd1aWRlci1sYWtlIiwiY29uc2VudCI6Imxha2UtcGFydG5lciIsInJlcXVlc3QiOiJydy01MiIsImdlbmVyYXRpb24iOiJnMSIsIm9ic2VydmVkQXQiOjI0fQ",
+        "signature": "Z7whfjXWidbk8YfGWmTY9PJMAbLJV1GR0hWlUwNjyjKB08eeB35-cXlnI3crTqHIvzvJoPP4cGrkgqwAm_aQDw"
+      },
+      {
+        "id": "authn-day-reconnect",
+        "kind": "installation-proof",
+        "issuer": "tablet-key-a",
+        "payload": "eyJpZCI6ImF1dGhuLWRheS1yZWNvbm5lY3QiLCJraW5kIjoiaW5zdGFsbGF0aW9uLXByb29mIiwiaW5zdGFsbGF0aW9uIjoiYXJyaXZhbC10YWIiLCJhY2NvdW50IjoiZ3VpZGVyLWxha2UiLCJjb25zZW50IjoibGFrZS1wYXJ0bmVyIiwicmVxdWVzdCI6InJ3LTUxIiwiZ2VuZXJhdGlvbiI6ImcxIiwib2JzZXJ2ZWRBdCI6Mjd9",
+        "signature": "95GbGm8Eni3SZSdulMmO4JTj2HoP8Kgr0dF5jMXwuYyut1iWB4-SEunDIPqO0JNRcz1jmdQ1tbFialgLyiQnBQ"
+      },
+      {
+        "id": "authn-downtown",
+        "kind": "installation-proof",
+        "issuer": "tablet-key-b",
+        "payload": "eyJpZCI6ImF1dGhuLWRvd250b3duIiwia2luZCI6Imluc3RhbGxhdGlvbi1wcm9vZiIsImluc3RhbGxhdGlvbiI6ImNpdHktdGFiIiwiYWNjb3VudCI6Imd1aWRlci1jaXR5IiwiY29uc2VudCI6ImNpdHktcGFydG5lciIsInJlcXVlc3QiOiJydy01MSIsImdlbmVyYXRpb24iOiJnMSIsIm9ic2VydmVkQXQiOjI3fQ",
+        "signature": "h6rfk8lH3dYZVfqvVrN0C3OREft2kC8qMXQPT1o2XZyfDOo2PMq9nfkuc_UUVuyUITIRviXxbwSj_dnZtiiaAw"
+      },
+      {
+        "id": "authn-direct",
+        "kind": "installation-proof",
+        "issuer": "direct-key",
+        "payload": "eyJpZCI6ImF1dGhuLWRpcmVjdCIsImtpbmQiOiJpbnN0YWxsYXRpb24tcHJvb2YiLCJpbnN0YWxsYXRpb24iOiJkaXJlY3QtdGFiIiwiYWNjb3VudCI6Imd1aWRlci1sYWtlIiwiY29uc2VudCI6Imxha2UtZGlyZWN0IiwicmVxdWVzdCI6InJ3LTU5IiwiZ2VuZXJhdGlvbiI6ImQxIiwib2JzZXJ2ZWRBdCI6MzB9",
+        "signature": "EW2sM6F7YY2NSt5ej_vu2aqgpvQGvzWkRnqjBU72bcgxmCh9ai9-UI_TZm0OaW3LOWNFdTS5u-ovhuQJrGswAg"
+      }
+    ],
+    "partner-terminal": [
+      {
+        "id": "initial-partner",
+        "kind": "renewal-context",
+        "consent": "lake-partner",
+        "generation": "g1"
+      },
+      {
+        "id": "initial-direct",
+        "kind": "renewal-context",
+        "consent": "lake-direct",
+        "generation": "d1"
+      },
+      {
+        "id": "rw-51",
+        "kind": "renewal-request",
+        "installation": "arrival-tab",
+        "consent": "lake-partner",
+        "generation": "g1",
+        "at": 24
+      },
+      {
+        "id": "rw-52",
+        "kind": "renewal-request",
+        "installation": "arrival-tab",
+        "consent": "lake-partner",
+        "generation": "g1",
+        "at": 24
+      },
+      {
+        "id": "rw-59",
+        "kind": "renewal-request",
+        "installation": "direct-tab",
+        "consent": "lake-direct",
+        "generation": "d1",
+        "at": 30
+      }
+    ],
+    "trip-desk": [
+      {
+        "id": "lake-77",
+        "kind": "booking",
+        "brand": "lake"
+      },
+      {
+        "id": "lake-78",
+        "kind": "booking",
+        "brand": "lake"
+      },
+      {
+        "id": "city-77",
+        "kind": "booking",
+        "brand": "city"
+      },
+      {
+        "id": "notice-22",
+        "kind": "reminder",
+        "brand": "lake",
+        "booking": "lake-77",
+        "consent": "lake-partner",
+        "request": "send-22",
+        "at": 25
+      },
+      {
+        "id": "notice-23",
+        "kind": "reminder",
+        "brand": "lake",
+        "booking": "lake-78",
+        "consent": "lake-partner",
+        "request": "send-23",
+        "at": 27
       }
     ]
   },
   "scripts": {
-    "callback-hub": {
-      "site-proof": {
-        "p-old": [
+    "partner-terminal": {
+      "delivery-observation": {
+        "rw-51": [
           {
-            "status": 200,
+            "status": 503,
             "body": {
-              "id": "p-old",
-              "valid": true
+              "state": "response-not-observed"
             }
           },
           {
             "status": 200,
             "body": {
-              "id": "p-old",
-              "valid": false,
-              "withdrawnAt": 48
+              "request": "rw-51",
+              "state": "retry-original",
+              "proof": "authn-day-reconnect"
             }
           }
         ],
-        "p-other": [
+        "rw-52": [
           {
             "status": 200,
             "body": {
-              "id": "p-other",
-              "valid": true
+              "request": "rw-52",
+              "state": "first-request",
+              "proof": "authn-night"
             }
           }
         ]
       }
     },
-    "bookings": {
-      "reply-status": {
-        "B-91": [
+    "trip-desk": {
+      "reminder-observation": {
+        "send-22": [
+          {
+            "status": 503,
+            "body": {
+              "state": "unknown"
+            }
+          },
           {
             "status": 200,
             "body": {
-              "id": "B-91",
-              "status": "awaiting-response"
+              "state": "accepted",
+              "at": 26,
+              "request": "send-22",
+              "booking": "lake-77"
+            }
+          }
+        ],
+        "send-23": [
+          {
+            "status": 202,
+            "body": {
+              "state": "unmatched",
+              "booking": "lake-78"
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "state": "not-accepted",
+              "at": 29,
+              "request": "send-23",
+              "booking": "lake-78"
             }
           }
         ]

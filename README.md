@@ -1,22 +1,24 @@
-# 导览品牌 OAuth 客户归属与回调交接
+# 定制导览的 OAuth 续期轮换与业务续办
 
-三方提供品牌代理、回调站点登记和预约资料，两家接待商经过同一个地址托管域接入。 所有地点、身份和记录均用于本地合成联调。
+各来源分别维护身份、签认和办理资料。所有记录、业务关系和标识只用于本地合成联调。
 
 ## 本地来源接口
 
-运行环境为 Node.js 22.23.4，使用内置模块，无需安装包或连接外部服务。每个来源可以启动自己的本机进程，来源名称为 `registry`、`callback-hub`、`bookings`。下面的命令启动其中一个来源。
+运行环境为 Node.js 22.23.4，使用内置模块，无需连接外部服务。来源分别为 `brand-office`、`installation-proof`、`partner-terminal`、`trip-desk`。可按需在回环地址启动本机来源。
 
 ```sh
-node lab.mjs registry 4310
+node lab.mjs brand-office 4310
 curl http://127.0.0.1:4310/records
 ```
 
-`GET /records` 返回该来源登记的原始记录。每条记录的 `id` 用于在当前来源内引用，`kind` 标记记录类型。查询接口为 `POST /calls/操作名`，JSON 请求体由字符串字段 `key` 指定对应记录。属于同一个查询键的回执按资料里的顺序返回，复跑测试时重新启动进程。查询到最后一份回执后会保留它。请求不存在的合成记录返回 404，服务不可用或结论未知以配置的状态码和回执区分。资料文件中的 `scripts` 给出固定回执，并不代表本次本机调用已经产生相应的业务结果。
+`GET /records` 返回本来源的原始资料，`id` 和 `kind` 分别标记记录编号和种类。使用 `POST /calls/操作名` 查询回执，请求体的字符串字段 `key` 是查询键。同一查询键依次返回资料中登记的各份回执，之后保留最后一份。重新启动来源即可从头读起。没有登记的记录返回 404。
 
-- `callback-hub` 的 `site-proof` 接受 2 组查询键。`p-old`、`p-other`。
-- `bookings` 的 `reply-status` 接受 1 组查询键。`B-91`。
+- `partner-terminal` 的 `delivery-observation` 接受 `rw-51`、`rw-52`。
+- `trip-desk` 的 `reminder-observation` 接受 `send-22`、`send-23`。
 
-representation 只描述运营资格。site-proof 只说明该运营方对特定回调 URI 的核验证据，invalid 地址只作合成标识。consent 记录游客实际同意的客户、运营主体和预约。时间为演练时间。
+品牌授权的 `installation` 指向安装登记，`key` 指向本来源的公钥。`operations` 是该条授权或营业记录给出的范围。`fromTick` 含起点，`untilTick` 不含终点，`at` 和 `observedAt` 都是同一演练时钟上的刻度。`generation` 是演练中续期状态的引用，不是可用密钥。`request` 由发起方在本次操作中使用，同一编号可以出现在另一安装登记。行程端的 `booking` 和 `request` 必须在记录的品牌及来源中理解。`unmatched` 表示尚无对应请求的收件证据。
+
+安装签认的 `payload` 是签名输入的原始 UTF-8 JSON 字节，外层字段用 base64url 储存，`signature` 为 Ed25519 签名，`issuer` 指向本地 JWK。材料中的签名能原样复核，未随资料发布私钥。`delivery-observation` 只记录合作方是否收到响应或打算重试，`reminder-observation` 记录行程端的接收观察。
 
 ## 检查来源
 
